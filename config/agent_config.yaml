@@ -1,0 +1,73 @@
+# Agent configuration file
+agents:
+  security:
+    risk_threshold: 0.8
+    monitoring_interval: 60
+    model_path: "models/security_model.pkl"
+    threat_feeds:
+      - "https://api.threatintel.com/feed1"
+      - "https://api.threatintel.com/feed2"
+    alert_config:
+      email_enabled: true
+      slack_enabled: true
+      severity_levels: ["low", "medium", "high", "critical"]
+  
+  network:
+    network_range: "192.168.1.0/24"
+    protocols: ["TCP", "UDP", "ICMP"]
+    network_interfaces: ["eth0", "eth1"]
+    capture_config:
+      max_packet_size: 1500
+      buffer_size: 1000000
+      filter: "tcp or udp"
+  
+  data_analysis:
+    data_sources:
+      - type: "database"
+        connection_string: "postgresql://user:pass@localhost/db"
+      - type: "api"
+        endpoint: "https://api.example.com/data"
+    analysis_models:
+      - "anomaly_detection"
+      - "trend_analysis"
+      - "pattern_recognition"
+    batch_size: 1000
+    processing_interval: 300
+  
+  cloud_security:
+    cloud_providers: ["aws", "gcp", "azure"]
+    security_standards: ["cis", "nist", "iso27001"]
+    compliance_frameworks: ["sox", "pci", "hipaa"]
+    cloud_credentials:
+      aws:
+        region: "us-east-1"
+        access_key: "${AWS_ACCESS_KEY}"
+        secret_key: "${AWS_SECRET_KEY}"
+      gcp:
+        project_id: "my-gcp-project"
+        service_account_key: "${GCP_SERVICE_ACCOUNT_KEY}"
+      azure:
+        subscription_id: "my-azure-subscription"
+        tenant_id: "my-azure-tenant"
+        client_id: "${AZURE_CLIENT_ID}"
+        client_secret: "${AZURE_CLIENT_SECRET}"
+    compliance_config:
+      cis:
+        version: "2.0"
+        auto_remediation: true
+      nist:
+        version: "800-53"
+        auto_remediation: false
+      sox:
+        auto_remediation: true
+        audit_logging: true
+    threat_intelligence:
+      suspicious_ips:
+        - "192.168.1.100"
+        - "10.0.0.50"
+      malicious_users:
+        - "compromised_user"
+        - "suspicious_admin"
+      known_vulnerabilities:
+        - "CVE-2023-1234"
+        - "CVE-2023-5678"
